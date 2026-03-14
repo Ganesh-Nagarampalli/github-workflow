@@ -25,3 +25,12 @@ jobs:
             -   name: Run simple test
                 run: |
                     python -c "print('App builds successfully')"
+
+            -   name: Start Fast app
+                run: |
+                    python app.py &
+                    sleep 5
+
+            -   name: Run Performance Test
+                run: |
+                    locust -f locust.py --headless -u 10 -r 2 -t 10s --host http://127.0.0.1:5000
